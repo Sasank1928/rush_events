@@ -1,0 +1,315 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --rush-gold: #d4af37;
+  --rush-gold-metallic: #c49a36;
+  --rush-gold-light: #f0d78c;
+  --rush-gold-dark: #9e781e;
+  --rush-burgundy: #650b20;
+  --rush-burgundy-deep: #3b0715;
+  --rush-cream: #fff3df;
+  --rush-ivory: #f9ebd5;
+  --rush-peach: #f5d5c1;
+  --rush-rosegold: #b76e79;
+  --rush-beige: #e8d2b5;
+  --rush-ink: #17100d;
+
+  /* Active dynamic event theme tokens (updated live by ThemeContext) */
+  --event-canvas: #fff6e8;
+  --event-canvas-alt: #f9ebd5;
+  --event-surface: rgba(255, 249, 240, 0.9);
+  --event-accent: #650b20;
+  --event-accent-deep: #3b0715;
+  --event-accent-soft: #b76e79;
+  --event-highlight: #d4af37;
+  --event-ink: #17100d;
+  --event-muted: #5a4239;
+  --event-border: rgba(212, 175, 55, 0.42);
+  --event-glow: rgba(212, 175, 55, 0.25);
+  --event-overlay: linear-gradient(135deg, rgba(59, 7, 21, 0.82) 0%, rgba(101, 11, 32, 0.52) 50%, rgba(23, 16, 13, 0.72) 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: var(--rush-cream);
+  color: var(--rush-ink);
+}
+
+body {
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--rush-cream);
+  color: var(--rush-ink);
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9ebd5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #650b20 0%, #c49a36 55%, #3b0715 100%);
+  border-radius: 9999px;
+  border: 2px solid #f9ebd5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #821d34 0%, #d4af37 55%, #4f0919 100%);
+}
+
+@layer components {
+  .gold-text-gradient {
+    background: linear-gradient(135deg, #9e781e 0%, #d4af37 28%, #f4de94 50%, #c49a36 75%, #8f6b1a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-text-shimmer {
+    background: linear-gradient(
+      110deg,
+      #c49a36 0%,
+      #f4de94 25%,
+      #d4af37 45%,
+      #fff3df 52%,
+      #d4af37 60%,
+      #9e781e 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+
+  .gold-divider {
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, #c49a36 25%, #f0d78c 50%, #c49a36 75%, transparent 100%);
+  }
+
+  .gold-border-frame {
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    box-shadow:
+      0 0 0 1px rgba(255, 243, 223, 0.45) inset,
+      0 18px 40px -18px rgba(59, 7, 21, 0.22);
+  }
+
+  .poster-pill {
+    position: relative;
+    background: linear-gradient(135deg, #3b0715 0%, #650b20 55%, #4f0919 100%);
+    border: 1.5px solid #d4af37;
+    box-shadow:
+      0 0 0 1px rgba(240, 215, 140, 0.35) inset,
+      0 10px 26px -10px rgba(59, 7, 21, 0.55);
+  }
+
+  .btn-luxury-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wider uppercase text-cream transition-all duration-300;
+    background: linear-gradient(135deg, #3b0715 0%, #650b20 55%, #4f0919 100%);
+    border: 1.5px solid #d4af37;
+    box-shadow:
+      0 12px 28px -12px rgba(59, 7, 21, 0.6),
+      0 0 0 1px rgba(240, 215, 140, 0.25) inset;
+  }
+
+  .btn-luxury-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 34px -10px rgba(59, 7, 21, 0.72),
+      0 0 22px rgba(212, 175, 55, 0.45);
+    border-color: #f0d78c;
+  }
+
+  .btn-luxury-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wider uppercase text-ink transition-all duration-300;
+    background: linear-gradient(135deg, #b88e25 0%, #d4af37 32%, #f4de94 55%, #c49a36 85%);
+    border: 1px solid #fff3df;
+    box-shadow: 0 12px 28px -10px rgba(212, 175, 55, 0.5);
+  }
+
+  .btn-luxury-gold:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 34px -10px rgba(196, 154, 54, 0.65),
+      0 0 26px rgba(240, 215, 140, 0.55);
+  }
+
+  .btn-luxury-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wider uppercase transition-all duration-300;
+    border: 1.5px solid #d4af37;
+    color: #fff3df;
+    background: rgba(59, 7, 21, 0.35);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-luxury-outline:hover {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: #f0d78c;
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.32);
+  }
+
+  .luxury-input {
+    @apply w-full rounded-xl px-4 py-3 text-sm text-ink transition-all duration-200 outline-none;
+    background: rgba(255, 249, 240, 0.94);
+    border: 1px solid rgba(196, 154, 54, 0.45);
+  }
+
+  .luxury-input::placeholder {
+    color: rgba(90, 66, 57, 0.6);
+  }
+
+  .luxury-input:focus {
+    border-color: #650b20;
+    box-shadow:
+      0 0 0 3px rgba(212, 175, 55, 0.25),
+      0 6px 18px -10px rgba(59, 7, 21, 0.22);
+    background: #fffdf8;
+  }
+
+  .luxury-card {
+    background: linear-gradient(160deg, rgba(255, 249, 240, 0.95) 0%, rgba(249, 235, 213, 0.92) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    box-shadow:
+      0 18px 42px -22px rgba(59, 7, 21, 0.28),
+      0 0 0 1px rgba(255, 243, 223, 0.5) inset;
+  }
+}
+
+/* Silk background pattern reminiscent of the reference poster */
+.poster-backdrop {
+  background-color: #fff3df;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 12% 8%, rgba(101, 11, 32, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 92% 10%, rgba(212, 175, 55, 0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 55% at 50% 95%, rgba(245, 213, 193, 0.42) 0%, transparent 65%),
+    radial-gradient(circle at 20% 55%, rgba(232, 210, 181, 0.3) 0%, transparent 45%);
+}
+
+/* Ambient keyframes for theme-specific atmospheric effects */
+@keyframes floatParticle {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-110px) translateX(22px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(260px) translateX(30px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes balloonRise {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(3deg);
+  }
+}
+
+@keyframes spotlightSweep {
+  0%,
+  100% {
+    transform: rotate(-16deg) scaleY(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: rotate(14deg) scaleY(1.08);
+    opacity: 0.42;
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12) translateY(-2px);
+    opacity: 0.98;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-particle {
+  animation: floatParticle var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-confetti {
+  animation: confettiFall var(--dur, 8s) linear var(--delay, 0s) infinite;
+}
+
+.animate-balloon {
+  animation: balloonRise var(--dur, 7s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-spotlight {
+  animation: spotlightSweep var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+  transform-origin: top center;
+}
+
+.animate-candle {
+  animation: candleFlicker var(--dur, 3.6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-particle,
+  .animate-confetti,
+  .animate-balloon,
+  .animate-spotlight,
+  .animate-candle,
+  .gold-text-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Smooth dynamic event theme transition */
+.event-theme-surface {
+  transition:
+    background 0.65s ease,
+    background-color 0.65s ease,
+    border-color 0.65s ease,
+    color 0.45s ease,
+    box-shadow 0.65s ease;
+}
